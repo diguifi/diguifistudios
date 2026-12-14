@@ -25,8 +25,7 @@ export function LoginPage() {
         <div className="login-copy">
           <h1 className="login-title">Log in or create your account in one step.</h1>
           <p className="login-lead">
-            We only use your Google account name and email to identify your account and keep your
-            Diguifi Studios profile connected to you.
+            We use your Google name, email and profile picture for your Diguifi Studios profile.
           </p>
 
           <div className="login-highlights">
@@ -57,8 +56,8 @@ export function LoginPage() {
             {error ? <p className="status-banner">{errorMessages[error] ?? 'Authentication failed.'}</p> : null}
 
             <p className="login-privacy-note">
-              By continuing, you agree to use your Google account only for authentication on
-              Diguifi Studios.
+              Signing in here does not enable Limas War backups. You can choose that separately
+              in the game. <Link to="/privacy/">Privacy Policy</Link> · <Link to="/terms/">Terms of Service</Link>
             </p>
 
             <div className="login-links">

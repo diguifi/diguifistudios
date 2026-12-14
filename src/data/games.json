@@ -68,6 +68,25 @@
     }
   },
   {
+    "id": "limas-war",
+    "title": "Limas War",
+    "tagline": "Build a town, scout the frontier and lead your armies alone or with friends.",
+    "description": "A browser strategy game for one to six players with persistent worlds.",
+    "releaseYear": 2026,
+    "tags": ["browser", "strategy", "multiplayer"],
+    "status": "released",
+    "platformLabel": "Browser ? 1?6 players",
+    "img": "imgs/catalog/limas-war.jpg",
+    "playUrl": "https://limaswar.diguifi.com/",
+    "pageDetails": {
+      "promoImgs": ["imgs/catalog/limas-war.jpg"],
+      "detailedDescription": "Start a solo campaign or invite friends to a shared map. Gather wood and gold, expand your town and scout beyond its borders. Your world stays on the game server between visits. Play as a guest or sign in with Google to back up your access in Google Drive and resume on another device.",
+      "trailer": "",
+      "path": "/games/limas-war/",
+      "keywords": ["Limas War", "browser strategy", "multiplayer"]
+    }
+  },
+  {
     "id": "nur",
     "title": "NuR",
     "tagline": "What are you running from?",

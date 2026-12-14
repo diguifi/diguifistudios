@@ -17,6 +17,12 @@ function renderGameDetailsPage(initialPath: string) {
 }
 
 describe('GameDetailsPage', () => {
+  test('opens Limas War on its own domain', () => {
+    renderGameDetailsPage('/games/limas-war/');
+    expect(screen.getByRole('link', { name: 'Play in browser' }))
+      .toHaveAttribute('href', 'https://limaswar.diguifi.com/');
+  });
+
   test('renders trailer and SEO metadata for a game with trailer', () => {
     renderGameDetailsPage('/games/were-just-old-kids');
 

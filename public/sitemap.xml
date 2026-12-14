@@ -11,9 +11,18 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://diguifi.com/privacy</loc>
+    <loc>https://diguifi.com/terms/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://diguifi.com/privacy/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://diguifi.com/games/limas-war/</loc>
+    <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://diguifi.com/games/were-just-old-kids</loc>

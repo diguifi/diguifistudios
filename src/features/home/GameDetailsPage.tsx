@@ -89,7 +89,7 @@ function GameDetailsContent({ game, pathname }: { game: NonNullable<ReturnType<t
       applicationCategory: game.status === 'tool' ? 'GameDevelopmentApplication' : undefined,
       image: normalizeMediaPath(game.img),
       url: `https://diguifi.com${game.pageDetails.path}`,
-      sameAs: game.itchUrl || undefined
+      sameAs: game.playUrl || game.itchUrl || undefined
     }
   });
 
@@ -128,6 +128,11 @@ function GameDetailsContent({ game, pathname }: { game: NonNullable<ReturnType<t
                 Buy
               </Link>
             ) : null}
+            {game.playUrl && (
+              <a className="primary-button" href={game.playUrl} target="_blank" rel="noreferrer">
+                Play in browser
+              </a>
+            )}
             {game.itchUrl ? (
               <a className="primary-button" href={game.itchUrl} target="_blank" rel="noreferrer">
                 Open on itch.io

@@ -16,6 +16,7 @@ import { AdminNotificationsPage } from '../features/admin/AdminNotificationsPage
 import { AdminNotificationFormPage } from '../features/admin/AdminNotificationFormPage';
 import { NotificationsPage } from '../features/notifications/NotificationsPage';
 import { PrivacyPage } from '../features/legal/PrivacyPage';
+import { TermsPage } from '../features/legal/TermsPage';
 import { GameDetailsPage } from '../features/home/GameDetailsPage';
 
 export const router = createBrowserRouter([
@@ -98,6 +99,10 @@ export const router = createBrowserRouter([
       {
         path: 'privacy',
         element: <PrivacyPage />
+      },
+      {
+        path: 'terms',
+        element: <TermsPage />
       },
       {
         path: 'games/:slug',

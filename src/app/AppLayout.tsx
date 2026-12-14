@@ -201,7 +201,8 @@ export function AppLayout() {
 
       <footer className="site-footer">
         <Link to="/" className="footer-brand">Diguifi Studios</Link>
-        <Link to="/privacy" className="footer-link">Privacy Policy</Link>
+        <Link to="/privacy/" className="footer-link">Privacy Policy</Link>
+        <Link to="/terms/" className="footer-link">Terms of Service</Link>
         <span className="footer-sep">·</span>
         <span>Discord: @diguifi</span>
       </footer>

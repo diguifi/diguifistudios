@@ -3,8 +3,8 @@ import { useSeo } from '../../shared/seo';
 export function PrivacyPage() {
   useSeo({
     title: 'Privacy Policy',
-    description: 'Privacy policy for Diguifi Studios accounts, purchases and website usage.',
-    path: '/privacy',
+    description: 'How Diguifi Studios handles accounts, purchases, website usage and Limas War game backups.',
+    path: '/privacy/',
     keywords: ['diguifi privacy policy', 'diguifi studios privacy']
   });
 
@@ -12,7 +12,7 @@ export function PrivacyPage() {
     <div className="page-stack privacy-page">
       <section className="section-heading">
         <h1>Privacy Policy</h1>
-        <p className="privacy-updated">Last updated: May 2025</p>
+        <p className="privacy-updated">Last updated: December 2026</p>
       </section>
 
       <div className="privacy-body">
@@ -28,7 +28,7 @@ export function PrivacyPage() {
         <section className="privacy-section">
           <h2>Information We Collect</h2>
           <p>
-            When you sign in with Google, we receive your <strong>name</strong>,{' '}
+            When you sign in to the Diguifi Studios website with Google, we receive your <strong>name</strong>,{' '}
             <strong>email address</strong>, and <strong>profile picture</strong> from Google OAuth.
             We also store activity related to your use of the platform, such as purchases and
             order history.
@@ -41,7 +41,7 @@ export function PrivacyPage() {
 
         <section className="privacy-section">
           <h2>How We Use Your Information</h2>
-          <p>Your data is used solely to:</p>
+          <p>We use your studio website data for these purposes.</p>
           <ul>
             <li>Authenticate your identity and maintain your session</li>
             <li>Display your name and profile within the platform</li>
@@ -53,7 +53,7 @@ export function PrivacyPage() {
         <section className="privacy-section">
           <h2>Authentication</h2>
           <p>
-            We use Google OAuth for authentication. We do not store passwords. A secure session
+            The studio website uses Google OAuth for authentication. We do not store passwords. A secure session
             token is issued upon login, stored locally in your browser, and used to keep you
             signed in across visits.
           </p>
@@ -62,8 +62,39 @@ export function PrivacyPage() {
         <section className="privacy-section">
           <h2>Cookies & Storage</h2>
           <p>
-            We store a session token in your browser's local storage to maintain your login
+            The studio website stores a session token in your browser's local storage to maintain your login
             state. No advertising or tracking cookies are used.
+          </p>
+        </section>
+
+        <section className="privacy-section">
+          <h2>Limas War and Google Drive</h2>
+          <p>
+            You can play <a href="https://limaswar.diguifi.com/">Limas War</a> as a guest.
+            The game server stores your progress. Your browser saves the credentials that
+            let you return to your player. Anyone with those credentials can access that seat.
+          </p>
+          <p>
+            If you sign in to the game with Google, we use your Google account identifier
+            to keep local accounts separate. The game keeps the Google access token in
+            memory and requests access only to its private app data folder in Google Drive.
+            It cannot read your personal Drive files.
+          </p>
+          <p>
+            To let you resume on another device, the game reads, saves and removes backups
+            containing a session ID, player ID and reconnect secret. Your browser sends the
+            credentials to the game server to resume play. We use Google data only to
+            provide account separation and recovery. Guest seats are copied to Drive only
+            when you select them. The guest copy remains on the original device.
+          </p>
+          <p>
+            Signing out leaves local data and Drive backups in place. Choose ?Forget account
+            on this device? to clear local account data. Unsynced access may be lost.
+            When you quit a session while signed in, the game removes the matching backup
+            after the server confirms your exit. If removal fails, reconnect and refresh
+            backups to retry. You can revoke access in your{' '}
+            <a href="https://myaccount.google.com/connections">Google Account</a>.
+            Revoking access does not clear local data or delete existing backups.
           </p>
         </section>
 

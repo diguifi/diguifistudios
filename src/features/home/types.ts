@@ -15,7 +15,8 @@ export interface GameEntry {
   tags: string[];
   status: 'featured' | 'released' | 'jam' | 'prototype' | 'tool';
   platformLabel: string;
-  itchUrl: string;
+  itchUrl?: string;
+  playUrl?: string;
   inStore?: boolean;
   img?: string;
   cover?: string;

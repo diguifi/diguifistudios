@@ -36,5 +36,5 @@ export function loadGamesCatalog(): GameEntry[] {
 }
 
 export function findGameByPagePath(pathname: string): GameEntry | undefined {
-  return loadGamesCatalog().find((entry) => entry.pageDetails.path === pathname);
+  return loadGamesCatalog().find((entry) => entry.pageDetails.path.replace(/\/$/, '') === pathname.replace(/\/$/, ''));
 }

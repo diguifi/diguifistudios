@@ -43,7 +43,6 @@ export function AdminBundlesPage() {
     <div className="page-stack admin-page">
       <div className="admin-page-header">
         <div>
-          <p className="eyebrow">Admin</p>
           <h1>Bundles</h1>
         </div>
         <Link to="/admin/bundles/new" className="primary-button">

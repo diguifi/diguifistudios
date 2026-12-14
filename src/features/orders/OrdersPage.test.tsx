@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import * as apiModule from '../../shared/api/client';
 import { OrdersPage } from './OrdersPage';
@@ -67,9 +68,15 @@ describe('OrdersPage', () => {
     expect(await screen.findByText('Refunded')).toBeInTheDocument();
   });
 
-  it('silently handles API errors', async () => {
-    vi.spyOn(apiModule.apiClient, 'get').mockRejectedValue(new Error('Network error'));
+  it('distinguishes a load failure from an empty order list and allows retry', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(apiModule.apiClient, 'get')
+      .mockRejectedValueOnce(new Error('Network error'))
+      .mockResolvedValueOnce(orders);
     render(<OrdersPage />);
-    expect(await screen.findByText('No orders yet.')).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('couldn’t load your orders');
+    expect(screen.queryByText('No orders yet.')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByText('Supporter Pack')).toBeInTheDocument();
   });
 });

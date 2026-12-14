@@ -11,7 +11,6 @@ export function PrivacyPage() {
   return (
     <div className="page-stack privacy-page">
       <section className="section-heading">
-        <p className="eyebrow">Legal</p>
         <h1>Privacy Policy</h1>
         <p className="privacy-updated">Last updated: May 2025</p>
       </section>

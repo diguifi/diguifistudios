@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../features/auth/token-storage', () => ({
   getStoredAccessToken: vi.fn().mockReturnValue(null)

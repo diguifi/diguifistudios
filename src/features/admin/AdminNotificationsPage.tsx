@@ -43,7 +43,6 @@ export function AdminNotificationsPage() {
     <div className="page-stack admin-page">
       <div className="admin-page-header">
         <div>
-          <p className="eyebrow">Admin</p>
           <h1>Notifications</h1>
         </div>
         <Link to="/admin/notifications/new" className="primary-button">

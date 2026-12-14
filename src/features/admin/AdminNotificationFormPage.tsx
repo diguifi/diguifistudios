@@ -77,7 +77,6 @@ export function AdminNotificationFormPage() {
     <div className="page-stack admin-page">
       <div className="admin-page-header">
         <div>
-          <p className="eyebrow">Admin</p>
           <h1>{isEdit ? 'Edit notification' : 'New notification'}</h1>
         </div>
       </div>

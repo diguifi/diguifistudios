@@ -49,7 +49,7 @@ describe('LoginPage', () => {
   it('does not redirect while refreshing', () => {
     mockUseAuth.mockReturnValue({ authState: 'refreshing', user: { email: 'u@example.com' } });
     renderLogin();
-    expect(screen.getByText('Diguifi Studios Account')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Log in or create your account in one step.' })).toBeInTheDocument();
   });
 
   it('shows login form when anonymous', () => {

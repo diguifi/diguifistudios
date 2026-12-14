@@ -1,247 +1,104 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { apiClient } from '../../shared/api/client';
 import { useSeo } from '../../shared/seo';
 import { loadGamesCatalog } from './catalog';
 import { GameCover } from './GameCover';
-import type { GameEntry } from './types';
-
-function GamePanel({
-  game,
-  onClose
-}: {
-  game: GameEntry;
-  onClose: () => void;
-}) {
-  return (
-    <aside className="game-panel" aria-label={`${game.title} details`}>
-      <button type="button" className="panel-close" onClick={onClose} aria-label="Close details">
-        ×
-      </button>
-      <div className="game-panel-cover">
-        <GameCover game={game} />
-      </div>
-      <div className="game-panel-body">
-        <p className="eyebrow">{game.platformLabel}</p>
-        <h2>{game.title}</h2>
-        <p className="game-tagline">{game.tagline}</p>
-        <p className="game-description">{game.description}</p>
-        <div className="tag-row">
-          {game.tags.map((tag) => (
-            <span key={tag} className="tag-chip">
-              {tag}
-            </span>
-          ))}
-        </div>
-        <div className="panel-actions">
-          <Link className="ghost-button" to={game.pageDetails.path} onClick={onClose}>
-            More details
-          </Link>
-          {game.inStore ? (
-            <Link className="primary-button" to="/store" onClick={onClose}>
-              Buy
-            </Link>
-          ) : null}
-          {game.itchUrl ? (
-            <a className="primary-button" href={game.itchUrl} target="_blank" rel="noreferrer">
-              Open on itch.io
-            </a>
-          ) : null}
-        </div>
-      </div>
-    </aside>
-  );
-}
+import { ArrowIcon } from '../../shared/Icons';
+import oldKidsArtwork from '../../../assets/plates/old-kids-artwork.png';
+import tinyLandArtwork from '../../../assets/plates/tiny-land-artwork.png';
 
 export function HomePage() {
   const games = useMemo(() => loadGamesCatalog(), []);
-  const featuredGame = games.find((game) => game.highlight) ?? games[0];
-  const [selectedGame, setSelectedGame] = useState<GameEntry | null>(null);
-  const releasedGames = games.filter((game) => game.status === 'released').length;
-  const jamGames = games.filter((game) => game.status === 'jam').length;
-  const toolCount = games.filter((game) => game.status === 'tool').length;
+  const [activeProject, setActiveProject] = useState(games[0]?.id ?? '');
+  const indexRef = useRef<HTMLDivElement>(null);
 
   useSeo({
-    title: 'Indie Development Games and CS2 Web Radar Projects',
-    description:
-      'Diguifi Studios is an indie development studio building games, browser experiments, software tools and CS2 web radar style projects.',
+    title: 'Games, Tools & Interactive Art',
+    description: 'Explore the games, browser experiments and personal projects of Diguifi Studios. Game development as art and self-expression.',
     path: '/',
-    keywords: [
-      'diguifi',
-      'diguifi studios',
-      'indie development',
-      'indie game development',
-      'games',
-      'game developer',
-      'cs2',
-      'webradar',
-      'web radar',
-      'radarhack',
-      'wallhack'
-    ],
-    schema: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'Diguifi Studios',
-        url: 'https://diguifi.com/',
-        sameAs: ['https://diguifi.itch.io/']
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: 'Diguifi Studios Portfolio',
-        url: 'https://diguifi.com/',
-        description:
-          'Indie development portfolio with games, browser tools, software experiments and CS2 web radar related projects from Diguifi Studios.',
-        mainEntity: {
-          '@type': 'ItemList',
-          itemListElement: games.slice(0, 8).map((game, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            item: {
-              '@type': 'VideoGame',
-              name: game.title,
-              url: game.itchUrl,
-              genre: game.tags.join(', ')
-            }
-          }))
-        }
+    keywords: ['diguifi', 'diguifi studios', 'indie games', 'interactive art', 'game development', 'browser games', 'webradar'],
+    schema: {
+      '@context': 'https://schema.org', '@type': 'CollectionPage',
+      name: 'Diguifi Studios Portfolio', url: 'https://diguifi.com/',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: games.map((game, index) => ({
+          '@type': 'ListItem', position: index + 1,
+          name: game.title, url: 'https://diguifi.com' + game.pageDetails.path
+        }))
       }
-    ]
+    }
   });
 
   useEffect(() => {
-    void apiClient.get('/ping').catch(() => {});
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top));
+      if (visible[0]) setActiveProject(visible[0].target.id.replace('project-', ''));
+    }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
+    document.querySelectorAll('.screening-entry').forEach(entry => observer.observe(entry));
+    return () => observer.disconnect();
   }, []);
 
-  const scrollToCatalog = () => {
-    document.getElementById('game-grid')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-  };
+  useEffect(() => {
+    const index = indexRef.current;
+    const current = index?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!index || !current) return;
+    const left = current.offsetLeft;
+    if (left < index.scrollLeft || left + current.offsetWidth > index.scrollLeft + index.clientWidth) {
+      index.scrollLeft = Math.max(0, left - index.clientWidth / 3);
+    }
+  }, [activeProject]);
 
   return (
-    <div className="page-stack">
-      <section className="hero-section">
-        <div className="hero-copy">
-          <p className="eyebrow">Games Portfolio</p>
-          <h1>Telling stories through interactive experiences.</h1>
-          <p className="hero-description">
-            Welcome to <strong>Diguifi Studios</strong>. Browser experiments, game jam releases,
-            tools and ongoing ideas — all made with care.
-          </p>
-          <div className="hero-actions">
-            <button type="button" className="primary-button" onClick={scrollToCatalog}>
-              Explore games
-            </button>
-            <Link className="ghost-button" to="/store">
-              View storefront
-            </Link>
-          </div>
-        </div>
-
-        {featuredGame ? (
-          <div className="feature-card">
-            <div className="feature-card-media">
-              <GameCover game={featuredGame} />
-            </div>
-            <div className="feature-card-body">
-              <p className="eyebrow">Featured release</p>
-              <h2>{featuredGame.title}</h2>
-              <p>{featuredGame.tagline}</p>
-              <button
-                type="button"
-                className="ghost-button"
-                onClick={() => setSelectedGame(featuredGame)}
-              >
-                Open details
-              </button>
-            </div>
-          </div>
-        ) : null}
-      </section>
-
-      <section className="stats-strip" aria-label="Studio summary">
-        <div>
-          <strong>{releasedGames}</strong>
-          <span>Released games</span>
-        </div>
-        <div>
-          <strong>{jamGames}</strong>
-          <span>Jam entries</span>
-        </div>
-        <div>
-          <strong>{toolCount}</strong>
-          <span>Tools created</span>
-        </div>
-      </section>
-
-      <section style={{ display: 'none' }} className="catalog-section studio-overview-section" aria-labelledby="seo-intro-title">
-        <div className="section-heading">
-          <p className="eyebrow">Studio overview</p>
-          <h2 id="seo-intro-title">Indie development, games and web software</h2>
-        </div>
-        <div className="studio-overview-card">
-          <p>
-            <strong>Diguifi Studios</strong> builds indie games, browser-based tools and
-            technical experiments. This site is the central place for released games, game jam
-            projects, interactive software and ongoing development work.
-          </p>
-          <p>
-            If someone is looking for Diguifi projects around games, web software or CS2 web radar
-            style experiments, this portfolio is the canonical reference point for current
-            releases.
-          </p>
-        </div>
-      </section>
-
-      <section className="catalog-section">
-        <div className="section-heading">
-          <p className="eyebrow">Projects catalog</p>
-          <h2>All releases</h2>
-        </div>
-
-        <div className="catalog-grid" id="game-grid">
-          {games.map((game) => (
-            <article
-              key={game.id}
-              className="game-card"
-              onClick={() => setSelectedGame(game)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && setSelectedGame(game)}
-            >
-              <GameCover game={game} />
-              <div className="game-card-body">
-                <div className="game-card-header">
-                  <p className="game-status">{game.status}</p>
-                  <p className="game-year">{game.releaseYear}</p>
-                </div>
-                <h3>{game.title}</h3>
-                <p>{game.tagline}</p>
-                <div className="tag-row">
-                  {game.tags.slice(0, 3).map((tag) => (
-                    <span key={tag} className="tag-chip">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <span className="text-button">Details</span>
-              </div>
-            </article>
+    <div className="screening-program">
+      <h1 className="sr-only">Diguifi Studios — games, tools and interactive art</h1>
+      <nav className="project-index" aria-label="Project index">
+        <span className="project-index-label">Projects</span>
+        <div className="project-index-links" ref={indexRef}>
+          {games.map(game => (
+            <a key={game.id} href={'#project-' + game.id}
+              aria-current={activeProject === game.id ? 'location' : undefined}
+              onClick={() => setActiveProject(game.id)}>
+              {game.title} <span>({game.releaseYear})</span>
+            </a>
           ))}
         </div>
-      </section>
-
-      {selectedGame ? (
-        <div className="panel-backdrop" onClick={() => setSelectedGame(null)}>
-          <div onClick={(event) => event.stopPropagation()}>
-            <GamePanel game={selectedGame} onClose={() => setSelectedGame(null)} />
-          </div>
+      </nav>
+      <div className="screening-collection">
+        {games.map((game, index) => {
+          const artwork = game.id === 'were-just-old-kids' ? oldKidsArtwork
+            : game.id === 'tiny-land' ? tinyLandArtwork : game.pageDetails.promoImgs[0];
+          return (
+            <article key={game.id} id={'project-' + game.id}
+              className={'screening-entry' + (index === 0 ? ' screening-entry--opening' : '')}>
+              <Link className="screening-artwork" to={game.pageDetails.path}
+                aria-label={'Explore ' + game.title} tabIndex={-1}>
+                {artwork ? <img src={artwork.startsWith('imgs/') ? '/' + artwork : artwork}
+                  alt={'Screenshot from ' + game.title} loading={index < 2 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async" />
+                  : <GameCover game={game} />}
+              </Link>
+              <div className="screening-caption">
+                <h2>{game.title} <span>({game.releaseYear})</span></h2>
+                <p>{game.tagline}</p>
+                <Link className="screening-open" to={game.pageDetails.path}
+                  aria-label={'Open project: ' + game.title}>
+                  Open project <ArrowIcon />
+                </Link>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <section className="studio-note" aria-labelledby="studio-note-title">
+        <h2 id="studio-note-title">A little of me, in every project.</h2>
+        <div>
+          <p>Games, browser experiments, tools and ongoing ideas. For me, game development is art and self-expression.</p>
+          <a href="https://diguifi.itch.io/" target="_blank" rel="noreferrer">Find more on itch.io <ArrowIcon /></a>
         </div>
-      ) : null}
+      </section>
     </div>
   );
 }

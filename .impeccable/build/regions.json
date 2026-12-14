@@ -1,0 +1,232 @@
+{
+  "regions": [
+    {
+      "id": "brand-icon",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 48,
+        "y": 6,
+        "w": 96,
+        "h": 78
+      },
+      "note": "Flat rounded square face icon with two eyes, mouth and three short rays; simple geometric mark drawn as an icon.",
+      "codeDrawn": true
+    },
+    {
+      "id": "wordmark",
+      "kind": "text",
+      "pixelBox": {
+        "x": 157,
+        "y": 14,
+        "w": 489,
+        "h": 62
+      },
+      "note": "Diguifi Studios wordmark in rounded expressive offwhite lettering."
+    },
+    {
+      "id": "nav-portfolio",
+      "kind": "control",
+      "pixelBox": {
+        "x": 967,
+        "y": 21,
+        "w": 178,
+        "h": 54
+      },
+      "note": "Portfolio navigation link, dark green lettering on a fresh green pill."
+    },
+    {
+      "id": "nav-store",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1188,
+        "y": 32,
+        "w": 86,
+        "h": 30
+      },
+      "note": "Store navigation link in offwhite rounded lettering."
+    },
+    {
+      "id": "nav-sign-in",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1360,
+        "y": 20,
+        "w": 147,
+        "h": 54
+      },
+      "note": "Sign in link with offwhite outline and text on forest green."
+    },
+    {
+      "id": "project-index",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 24,
+        "y": 94,
+        "w": 1487,
+        "h": 58
+      },
+      "note": "Sage horizontal project navigation bar with rounded corners.",
+      "container": true
+    },
+    {
+      "id": "index-label",
+      "kind": "text",
+      "pixelBox": {
+        "x": 57,
+        "y": 109,
+        "w": 128,
+        "h": 26
+      },
+      "note": "Projects label in dark forest green rounded lettering."
+    },
+    {
+      "id": "index-divider",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 200,
+        "y": 102,
+        "w": 4,
+        "h": 41
+      },
+      "note": "Thin dark vertical divider separating the index label from project links."
+    },
+    {
+      "id": "index-first",
+      "kind": "control",
+      "pixelBox": {
+        "x": 239,
+        "y": 101,
+        "w": 350,
+        "h": 45
+      },
+      "note": "Active link We're just old kids (2024), dark lettering on a fresh green pill."
+    },
+    {
+      "id": "index-second",
+      "kind": "text",
+      "pixelBox": {
+        "x": 619,
+        "y": 109,
+        "w": 207,
+        "h": 26
+      },
+      "note": "Tiny Land (2020) link in dark forest green rounded lettering."
+    },
+    {
+      "id": "old-kids-artwork",
+      "kind": "image",
+      "pixelBox": {
+        "x": 28,
+        "y": 168,
+        "w": 1480,
+        "h": 446
+      },
+      "note": "Actual game screenshot: a blue handheld with a pixel frog, low-poly green forest on the left and dark scene on the right.",
+      "bleed": true
+    },
+    {
+      "id": "first-caption",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 24,
+        "y": 612,
+        "w": 1487,
+        "h": 86
+      },
+      "note": "Fresh green caption strip with rounded lower corners beneath the first game image.",
+      "container": true
+    },
+    {
+      "id": "first-title",
+      "kind": "text",
+      "pixelBox": {
+        "x": 51,
+        "y": 630,
+        "w": 587,
+        "h": 46
+      },
+      "note": "We're just old kids (2024) title in dark forest rounded lettering."
+    },
+    {
+      "id": "caption-divider",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 673,
+        "y": 630,
+        "w": 4,
+        "h": 51
+      },
+      "note": "Thin dark vertical separator between the title and tagline."
+    },
+    {
+      "id": "first-tagline",
+      "kind": "text",
+      "pixelBox": {
+        "x": 710,
+        "y": 639,
+        "w": 365,
+        "h": 32
+      },
+      "note": "Always look outside. tagline in dark forest green."
+    },
+    {
+      "id": "first-open",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1207,
+        "y": 628,
+        "w": 289,
+        "h": 54
+      },
+      "note": "Open project action with offwhite rounded lettering and right arrow on a dark forest pill."
+    },
+    {
+      "id": "tiny-land-artwork",
+      "kind": "image",
+      "pixelBox": {
+        "x": 24,
+        "y": 714,
+        "w": 1487,
+        "h": 244
+      },
+      "note": "Actual Tiny Land pixel-game screenshot: overhead green landscape, blue river, small buildings and sandy shore.",
+      "bleed": true
+    },
+    {
+      "id": "second-caption",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 24,
+        "y": 958,
+        "w": 1487,
+        "h": 66
+      },
+      "note": "Fresh green caption strip below the second game image.",
+      "container": true
+    },
+    {
+      "id": "second-title",
+      "kind": "text",
+      "pixelBox": {
+        "x": 52,
+        "y": 975,
+        "w": 306,
+        "h": 44
+      },
+      "note": "Tiny Land (2020) title in dark forest rounded lettering."
+    },
+    {
+      "id": "second-open",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1217,
+        "y": 970,
+        "w": 280,
+        "h": 46
+      },
+      "note": "Open project action in offwhite on a dark forest pill."
+    }
+  ],
+  "allowUncovered": true,
+  "coverageReview": "Inspected original and numbered overlay: reported cells contain the already inventoried navigation bar background, whitespace between controls, and tiny font antialiasing at region boundaries; no additional content is present."
+}

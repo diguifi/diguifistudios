@@ -45,7 +45,6 @@ export function AuthCallbackPage() {
 
   return (
     <section className="callback-card">
-      <p className="eyebrow">Authentication</p>
       <h1>Finalizing your session</h1>
       {error ? (
         <>

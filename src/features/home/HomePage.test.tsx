@@ -1,143 +1,68 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { describe, expect, test } from 'vitest';
 import { HomePage } from './HomePage';
+import { loadGamesCatalog } from './catalog';
+
+function renderPortfolio() {
+  return render(<MemoryRouter><HomePage /></MemoryRouter>);
+}
 
 describe('HomePage', () => {
-  beforeEach(() => {
-    window.HTMLElement.prototype.scrollIntoView = vi.fn();
+  test('keeps every project available through its own page', () => {
+    renderPortfolio();
+    for (const game of loadGamesCatalog()) {
+      expect(screen.getByRole('link', { name: 'Open project: ' + game.title }))
+        .toHaveAttribute('href', game.pageDetails.path);
+    }
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  test('renders the catalog and opens a game details panel', async () => {
+  test('provides a top index with anchors to every project', () => {
+    renderPortfolio();
+    const index = screen.getByRole('navigation', { name: 'Project index' });
+    for (const game of loadGamesCatalog()) {
+      const link = within(index).getByRole('link', { name: game.title + ' (' + game.releaseYear + ')' });
+      expect(link).toHaveAttribute('href', '#project-' + game.id);
+      expect(document.getElementById('project-' + game.id)).toBeInTheDocument();
+    }
+  });
+
+  test('marks the project selected from the index as current', async () => {
     const user = userEvent.setup();
-
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByText(/Tiny Land/i)).toBeInTheDocument();
-
-    await user.click(screen.getAllByRole('button').filter(el => el.tagName === 'ARTICLE').at(0)!);
-
-    const detailsPanel = screen.getByLabelText(/we're just old kids details/i);
-
-    expect(within(detailsPanel).getByRole('heading', { name: /we're just old kids/i })).toBeInTheDocument();
-    expect(within(detailsPanel).getByRole('link', { name: /more details/i })).toHaveAttribute(
-      'href',
-      '/games/were-just-old-kids'
-    );
-    expect(within(detailsPanel).getByRole('link', { name: /open on itch.io/i })).toHaveAttribute(
-      'href',
-      'https://diguifi.itch.io/were-just-old-kids'
-    );
+    renderPortfolio();
+    const index = screen.getByRole('navigation', { name: 'Project index' });
+    const tinyLand = within(index).getByRole('link', { name: 'Tiny Land (2020)' });
+    await user.click(tinyLand);
+    expect(tinyLand).toHaveAttribute('aria-current', 'location');
+    expect(within(index).getByRole('link', { name: /we're just old kids/i }))
+      .not.toHaveAttribute('aria-current');
   });
 
-  test('scrolls to the catalog when the explore button is clicked', async () => {
+  test('opens a project directly without an intermediate panel', async () => {
     const user = userEvent.setup();
-
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>
-    );
-
-    await user.click(screen.getByRole('button', { name: /explore games/i }));
-
-    expect(window.HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+    render(<MemoryRouter><Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/games/were-just-old-kids" element={<h1>Project detail destination</h1>} />
+    </Routes></MemoryRouter>);
+    await user.click(screen.getByRole('link', { name: "Open project: We're just old kids" }));
+    expect(screen.getByRole('heading', { name: 'Project detail destination' })).toBeInTheDocument();
   });
 
-  test('applies SEO metadata for the home page', () => {
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>
-    );
+  test('uses local original screenshots for the opening works', () => {
+    renderPortfolio();
+    expect(screen.getByRole('img', { name: "Screenshot from We're just old kids" }))
+      .toHaveAttribute('src', expect.stringContaining('old-kids-artwork.png'));
+    expect(screen.getByRole('img', { name: 'Screenshot from Tiny Land' }))
+      .toHaveAttribute('src', expect.stringContaining('tiny-land-artwork.png'));
+  });
 
+  test('keeps the studio introduction visible and sets portfolio metadata', () => {
+    renderPortfolio();
+    expect(screen.getByRole('heading', { name: 'A little of me, in every project.' })).toBeInTheDocument();
     expect(document.title).toContain('Diguifi Studios');
-    expect(document.head.querySelector('meta[name="keywords"]')?.getAttribute('content')).toContain(
-      'webradar'
-    );
-    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      'http://localhost:3000/'
-    );
-  });
-
-  test('closes panel when clicking the close button', async () => {
-    const user = userEvent.setup();
-
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>
-    );
-
-    await user.click(screen.getAllByRole('button').filter(el => el.tagName === 'ARTICLE').at(0)!);
-    expect(screen.getByRole('complementary')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: /close details/i }));
-    expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
-  });
-
-  test('opens details panel from featured game Open details button', async () => {
-    const user = userEvent.setup();
-
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>
-    );
-
-    const openDetailsBtn = screen.getByRole('button', { name: /open details/i });
-    await user.click(openDetailsBtn);
-    expect(screen.getByRole('complementary')).toBeInTheDocument();
-  });
-
-  test('closes panel when clicking the backdrop', async () => {
-    const user = userEvent.setup();
-
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>
-    );
-
-    await user.click(screen.getAllByRole('button').filter(el => el.tagName === 'ARTICLE').at(0)!);
-    expect(screen.getByRole('complementary')).toBeInTheDocument();
-
-    const backdrop = document.querySelector('.panel-backdrop') as HTMLElement;
-    await user.click(backdrop);
-    expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
-  });
-
-  test('shows cover fallback when game has no image', () => {
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>
-    );
-    const fallbacks = document.querySelectorAll('.cover-fallback');
-    expect(fallbacks.length).toBeGreaterThanOrEqual(0);
-  });
-
-  test('shows buy action for in-store items without itch url', async () => {
-    const user = userEvent.setup();
-
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>
-    );
-
-    await user.click(screen.getByRole('button', { name: /game notion - cs2 webradar/i }));
-
-    const detailsPanel = screen.getByLabelText(/game notion - cs2 webradar details/i);
-    expect(within(detailsPanel).getByRole('link', { name: /buy/i })).toHaveAttribute(
-      'href',
-      '/store'
-    );
-    expect(within(detailsPanel).queryByRole('link', { name: /open on itch.io/i })).not.toBeInTheDocument();
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content'))
+      .toContain('self-expression');
   });
 });

@@ -83,7 +83,6 @@ export function AdminGameNotionPlayerFormPage() {
     <div className="page-stack admin-page">
       <div className="admin-page-header">
         <div>
-          <p className="eyebrow">Admin</p>
           <h1>{isEdit ? 'Edit player' : 'New player'}</h1>
         </div>
       </div>

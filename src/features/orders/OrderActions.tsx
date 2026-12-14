@@ -1,5 +1,6 @@
 import type { FormEvent, MouseEvent } from 'react';
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
+import { useDialogFocus } from '../../shared/useDialogFocus';
 
 const KebabContext = createContext<() => void>(() => {});
 import { apiClient, ApiError } from '../../shared/api/client';
@@ -46,6 +47,7 @@ export function OrderActions({ order }: Props) {
 
 function KebabMenu({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const actionsId = useId();
   const ref = useRef<HTMLDivElement>(null);
   const closeMenu = () => setOpen(false);
 
@@ -55,7 +57,17 @@ function KebabMenu({ children }: { children: React.ReactNode }) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     }
     document.addEventListener('mousedown', onMouseDown);
-    return () => document.removeEventListener('mousedown', onMouseDown);
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        ref.current?.querySelector('button')?.focus();
+      }
+    }
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', onMouseDown);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, [open]);
 
   return (
@@ -64,14 +76,14 @@ function KebabMenu({ children }: { children: React.ReactNode }) {
         <button
           className="order-kebab-trigger"
           aria-label="Order actions"
-          aria-haspopup="true"
+          aria-controls={actionsId}
           aria-expanded={open}
           onClick={() => setOpen(v => !v)}
         >
-          ⋮
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>
         </button>
         {open && (
-          <div className="order-kebab-dropdown" role="menu" onClick={closeMenu}>
+          <div id={actionsId} className="order-kebab-dropdown" onClick={closeMenu}>
             {children}
           </div>
         )}
@@ -151,6 +163,11 @@ function SetGameNotionIdModal({ onClose }: { onClose: () => void }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  const closeModal = useCallback(() => closeRef.current(), []);
+  useDialogFocus(true, modalRef, closeModal);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -172,7 +189,7 @@ function SetGameNotionIdModal({ onClose }: { onClose: () => void }) {
       role="presentation"
       onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div role="dialog" aria-modal="true" aria-labelledby="set-id-title" className="modal">
+      <div ref={modalRef} role="dialog" aria-modal="true" aria-labelledby="set-id-title" className="modal">
         <h2 id="set-id-title">Set Player ID</h2>
         {success ? (
           <>

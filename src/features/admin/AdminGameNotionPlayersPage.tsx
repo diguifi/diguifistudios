@@ -43,7 +43,6 @@ export function AdminGameNotionPlayersPage() {
     <div className="page-stack admin-page">
       <div className="admin-page-header">
         <div>
-          <p className="eyebrow">Admin</p>
           <h1>Game Notion Players</h1>
         </div>
         <Link to="/admin/game-notion-players/new" className="primary-button">

@@ -22,22 +22,32 @@ function formatDate(iso: string) {
 export function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setLoadError(false);
     apiClient.get<Order[]>('/api/orders')
-      .then(setOrders)
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, []);
+      .then(data => { if (active) setOrders(data); })
+      .catch(() => { if (active) setLoadError(true); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [loadAttempt]);
 
   return (
     <div className="page-stack orders-page">
       <section className="section-heading">
-        <p className="eyebrow">Account</p>
         <h1>My Orders</h1>
       </section>
 
-      {loading ? (
+      {loadError ? (
+        <div className="load-error" role="alert">
+          <p>We couldn’t load your orders. Please try again.</p>
+          <button className="ghost-button" type="button" onClick={() => setLoadAttempt(value => value + 1)}>Try again</button>
+        </div>
+      ) : loading ? (
         <div className="orders-list">
           {[0, 1, 2, 3].map(i => (
             <div key={i} className="order-row">

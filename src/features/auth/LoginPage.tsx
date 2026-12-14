@@ -23,7 +23,6 @@ export function LoginPage() {
     <section className="login-page">
       <div className="login-shell">
         <div className="login-copy">
-          <span className="login-kicker">Diguifi Studios Account</span>
           <h1 className="login-title">Log in or create your account in one step.</h1>
           <p className="login-lead">
             We only use your Google account name and email to identify your account and keep your
@@ -32,7 +31,6 @@ export function LoginPage() {
 
           <div className="login-highlights">
             <div className="login-highlight-card">
-              <span className="login-highlight-label">Why sign in</span>
               <p>
                 Sign in to keep your session active, access authenticated purchases and connect
                 your account to future studio features.
@@ -42,9 +40,7 @@ export function LoginPage() {
         </div>
 
         <div className="login-panel">
-          <div className="login-panel-glow" aria-hidden="true" />
           <div className="login-card">
-            <span className="login-card-eyebrow">Secure sign-in</span>
             <h2>Continue with Google</h2>
             <p>Use the same Google account to create or access your Diguifi Studios profile.</p>
 

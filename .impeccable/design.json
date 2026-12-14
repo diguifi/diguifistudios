@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-15T01:44:18.847786+00:00",
+  "title": "Design System: Diguifi Studios",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Forest ground",
+        "tonalRamp": [
+          "oklch(15% 0.0201 157.74)",
+          "oklch(26% 0.0349 157.74)",
+          "oklch(38% 0.0510 157.74)",
+          "oklch(49% 0.0537 157.74)",
+          "oklch(61% 0.0537 157.74)",
+          "oklch(72% 0.0430 157.74)",
+          "oklch(84% 0.0246 157.74)",
+          "oklch(95% 0.0077 157.74)"
+        ]
+      },
+      "bg-mid": {
+        "role": "neutral",
+        "displayName": "Inner forest",
+        "tonalRamp": [
+          "oklch(15% 0.0227 159.80)",
+          "oklch(26% 0.0393 159.80)",
+          "oklch(38% 0.0575 159.80)",
+          "oklch(49% 0.0605 159.80)",
+          "oklch(61% 0.0605 159.80)",
+          "oklch(72% 0.0484 159.80)",
+          "oklch(84% 0.0276 159.80)",
+          "oklch(95% 0.0086 159.80)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Forest surface",
+        "tonalRamp": [
+          "oklch(15% 0.0226 162.20)",
+          "oklch(26% 0.0392 162.20)",
+          "oklch(38% 0.0573 162.20)",
+          "oklch(49% 0.0603 162.20)",
+          "oklch(61% 0.0603 162.20)",
+          "oklch(72% 0.0483 162.20)",
+          "oklch(84% 0.0276 162.20)",
+          "oklch(95% 0.0086 162.20)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised forest",
+        "tonalRamp": [
+          "oklch(15% 0.0258 161.53)",
+          "oklch(26% 0.0448 161.53)",
+          "oklch(38% 0.0654 161.53)",
+          "oklch(49% 0.0689 161.53)",
+          "oklch(61% 0.0689 161.53)",
+          "oklch(72% 0.0551 161.53)",
+          "oklch(84% 0.0315 161.53)",
+          "oklch(95% 0.0098 161.53)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Offwhite",
+        "tonalRamp": [
+          "oklch(15% 0.0049 106.64)",
+          "oklch(26% 0.0086 106.64)",
+          "oklch(38% 0.0125 106.64)",
+          "oklch(49% 0.0132 106.64)",
+          "oklch(61% 0.0132 106.64)",
+          "oklch(72% 0.0105 106.64)",
+          "oklch(84% 0.0060 106.64)",
+          "oklch(95% 0.0019 106.64)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Soft leaf",
+        "tonalRamp": [
+          "oklch(15% 0.0144 145.22)",
+          "oklch(26% 0.0250 145.22)",
+          "oklch(38% 0.0365 145.22)",
+          "oklch(49% 0.0384 145.22)",
+          "oklch(61% 0.0384 145.22)",
+          "oklch(72% 0.0307 145.22)",
+          "oklch(84% 0.0176 145.22)",
+          "oklch(95% 0.0055 145.22)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Fresh green",
+        "tonalRamp": [
+          "oklch(15% 0.0750 123.57)",
+          "oklch(26% 0.1301 123.57)",
+          "oklch(38% 0.1901 123.57)",
+          "oklch(49% 0.2001 123.57)",
+          "oklch(61% 0.2001 123.57)",
+          "oklch(72% 0.1601 123.57)",
+          "oklch(84% 0.0915 123.57)",
+          "oklch(95% 0.0286 123.57)"
+        ]
+      },
+      "accent-on": {
+        "role": "primary",
+        "displayName": "Forest ink",
+        "tonalRamp": [
+          "oklch(15% 0.0201 157.74)",
+          "oklch(26% 0.0349 157.74)",
+          "oklch(38% 0.0510 157.74)",
+          "oklch(49% 0.0537 157.74)",
+          "oklch(61% 0.0537 157.74)",
+          "oklch(72% 0.0430 157.74)",
+          "oklch(84% 0.0246 157.74)",
+          "oklch(95% 0.0077 157.74)"
+        ]
+      },
+      "accent-dim": {
+        "role": "neutral",
+        "displayName": "Dim accent",
+        "tonalRamp": [
+          "oklch(15% 0.0287 145.43)",
+          "oklch(26% 0.0497 145.43)",
+          "oklch(38% 0.0727 145.43)",
+          "oklch(49% 0.0765 145.43)",
+          "oklch(61% 0.0765 145.43)",
+          "oklch(72% 0.0612 145.43)",
+          "oklch(84% 0.0350 145.43)",
+          "oklch(95% 0.0109 145.43)"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "tonalRamp": [
+          "oklch(15% 0.0346 144.17)",
+          "oklch(26% 0.0599 144.17)",
+          "oklch(38% 0.0876 144.17)",
+          "oklch(49% 0.0922 144.17)",
+          "oklch(61% 0.0922 144.17)",
+          "oklch(72% 0.0737 144.17)",
+          "oklch(84% 0.0421 144.17)",
+          "oklch(95% 0.0132 144.17)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Quiet green",
+        "tonalRamp": [
+          "oklch(15% 0.0220 159.61)",
+          "oklch(26% 0.0382 159.61)",
+          "oklch(38% 0.0558 159.61)",
+          "oklch(49% 0.0588 159.61)",
+          "oklch(61% 0.0588 159.61)",
+          "oklch(72% 0.0470 159.61)",
+          "oklch(84% 0.0269 159.61)",
+          "oklch(95% 0.0084 159.61)"
+        ]
+      },
+      "border-mid": {
+        "role": "neutral",
+        "displayName": "Visible green",
+        "tonalRamp": [
+          "oklch(15% 0.0243 150.35)",
+          "oklch(26% 0.0422 150.35)",
+          "oklch(38% 0.0616 150.35)",
+          "oklch(49% 0.0649 150.35)",
+          "oklch(61% 0.0649 150.35)",
+          "oklch(72% 0.0519 150.35)",
+          "oklch(84% 0.0297 150.35)",
+          "oklch(95% 0.0093 150.35)"
+        ]
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Warm error",
+        "tonalRamp": [
+          "oklch(15% 0.0340 31.65)",
+          "oklch(26% 0.0590 31.65)",
+          "oklch(38% 0.0862 31.65)",
+          "oklch(49% 0.0907 31.65)",
+          "oklch(61% 0.0907 31.65)",
+          "oklch(72% 0.0726 31.65)",
+          "oklch(84% 0.0415 31.65)",
+          "oklch(95% 0.0130 31.65)"
+        ]
+      },
+      "success": {
+        "role": "primary",
+        "displayName": "Positive status",
+        "tonalRamp": [
+          "oklch(15% 0.0750 123.57)",
+          "oklch(26% 0.1301 123.57)",
+          "oklch(38% 0.1901 123.57)",
+          "oklch(49% 0.2001 123.57)",
+          "oklch(61% 0.2001 123.57)",
+          "oklch(72% 0.1601 123.57)",
+          "oklch(84% 0.0915 123.57)",
+          "oklch(95% 0.0286 123.57)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Fluid page headings; brand and caption ranges are context-specific."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy and supporting information."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata and inline tags."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu",
+        "value": "0 12px 28px rgb(0 18 8 / 25%)",
+        "purpose": "Floating user and order menus."
+      },
+      {
+        "name": "large-reserved",
+        "value": "0 20px 64px rgb(0 18 8 / 45%)",
+        "purpose": "Declared in source; no current selector usage established."
+      }
+    ],
+    "motion": [
+      {
+        "name": "controls",
+        "value": "background-color 160ms ease, color 160ms ease",
+        "purpose": "Control fill and text states."
+      },
+      {
+        "name": "artwork",
+        "value": "filter 220ms ease",
+        "purpose": "Artwork hover brightness."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Animation and transition duration under prefers-reduced-motion: reduce; scrolling becomes auto."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      }
+    ],
+    "tonalRampPolicy": "Synthesized OKLCH strips derived from each source color for panel preview only; these are not additional implementation tokens or an expanded approved palette.",
+    "evidence": [
+      "src/styles.css",
+      "src/features/home/HomePage.tsx",
+      "src/app/AppLayout.tsx",
+      ".impeccable/review/desktop.png",
+      ".impeccable/review/mobile.png",
+      ".impeccable/review/login.png",
+      ".impeccable/review/details.png"
+    ],
+    "reviewStatus": "Finish review disposition ship. Engine plate and reproduction gates remain unresolved under the original-image override; no measured fidelity pass is claimed.",
+    "notCanonized": "Dormant eyebrow CSS is not a system pattern. No reviewed craft defect was promoted to a design rule."
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Fresh-green primary action.",
+      "html": "<button class=\"ds-primary\">Open on itch.io</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:10px 22px;border-radius:999px;font:700 16px/1.3 \"Nunito Sans\",sans-serif;text-decoration:none;transition:background-color 160ms ease,color 160ms ease;border:0;background:var(--accent,#c9f849);color:var(--bg,#062b19)}.ds-primary:hover:not(:disabled){background:#ddff87}.ds-primary:focus-visible{outline:3px solid var(--accent,#c9f849);outline-offset:5px}.ds-primary:disabled{cursor:not-allowed;opacity:.6}"
+    },
+    {
+      "name": "Ghost button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined secondary action.",
+      "html": "<button class=\"ds-ghost\">Back to portfolio</button>",
+      "css": ".ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:10px 22px;border-radius:999px;font:700 16px/1.3 \"Nunito Sans\",sans-serif;text-decoration:none;transition:background-color 160ms ease,color 160ms ease;border:1px solid var(--border-mid,#6f9777);background:transparent;color:var(--text,#f7f7ed)}.ds-ghost:hover:not(:disabled){background:var(--surface-raised,#194e37)}.ds-ghost:focus-visible{outline:3px solid var(--accent,#c9f849);outline-offset:5px}.ds-ghost:disabled{cursor:not-allowed;opacity:.6}"
+    },
+    {
+      "name": "Primary navigation",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "Active-route pill with quiet neighboring link.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a class=\"ds-nav-link ds-current\" href=\"#portfolio\" aria-current=\"page\">Portfolio</a><a class=\"ds-nav-link\" href=\"#store\">Store</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:16px}.ds-nav-link{font:400 clamp(1rem,1.9vw,1.8rem)/1.15 \"Tilt Warp\",\"Nunito Sans\",sans-serif;padding:9px 24px;border-radius:999px;text-decoration:none;color:var(--text,#f7f7ed)}.ds-current{background:var(--accent,#c9f849);color:var(--bg,#062b19)}.ds-nav-link:hover:not(.ds-current){background:var(--surface-raised,#194e37)}.ds-nav-link:focus-visible{outline:3px solid var(--accent,#c9f849);outline-offset:5px}"
+    },
+    {
+      "name": "Form field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labeled inner-forest text input.",
+      "html": "<label class=\"ds-field\">Project title<input class=\"ds-input\" placeholder=\"Project title\" /></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font:700 16px \"Nunito Sans\",sans-serif;color:var(--text,#f7f7ed)}.ds-input{min-height:48px;padding:12px 16px;border-radius:12px;border:1px solid var(--border-mid,#6f9777);background:var(--bg-mid,#0b3824);color:var(--text,#f7f7ed);font:400 16px \"Nunito Sans\",sans-serif;caret-color:var(--accent,#c9f849)}.ds-input::placeholder{color:var(--muted,#bbd1bb);opacity:1}.ds-input:focus-visible{outline:3px solid var(--accent,#c9f849);outline-offset:5px}"
+    },
+    {
+      "name": "Inline tags",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Descriptive metadata separated with slash marks.",
+      "html": "<div class=\"ds-tags\"><span class=\"ds-tag\">browser</span><span class=\"ds-tag\">narrative</span><span class=\"ds-tag\">atmospheric</span></div>",
+      "css": ".ds-tags{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.ds-tag{color:var(--muted,#bbd1bb);font:400 .95rem \"Nunito Sans\",sans-serif;padding:3px 0}.ds-tag+.ds-tag::before{content:\"/\";margin-right:12px}"
+    },
+    {
+      "name": "Sage panel",
+      "kind": "card",
+      "refersTo": "login-panel",
+      "description": "Supporting sign-in container; provider control belongs to its provider.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">Continue with Google</h2><p class=\"ds-panel-copy\">Use the same Google account to create or access your Diguifi Studios profile.</p></section>",
+      "css": ".ds-panel{background:var(--sage,#91c590);color:var(--bg,#062b19);padding:40px;border-radius:16px}.ds-panel-title{font:400 2rem/1.1 \"Tilt Warp\",\"Nunito Sans\",sans-serif;margin:0 0 16px}.ds-panel-copy{font:400 16px/1.65 \"Nunito Sans\",sans-serif;margin:0 0 24px}@media(max-width:760px){.ds-panel{padding:28px}}"
+    },
+    {
+      "name": "Screening caption",
+      "kind": "custom",
+      "refersTo": "screening-caption",
+      "description": "Caption portion of the artwork-and-caption signature; live artwork remains source content.",
+      "html": "<div class=\"ds-caption\"><h2 class=\"ds-project-title\">Tiny Land <span>(2020)</span></h2><a class=\"ds-open\" href=\"#project\">Open project <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-caption{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);min-height:70px;padding:10px clamp(16px,1.8vw,28px);background:var(--accent,#c9f849);color:var(--bg,#062b19);border-radius:0 0 16px 16px}.ds-project-title{font:400 clamp(1.5rem,3.05vw,3rem)/1.1 \"Tilt Warp\",\"Nunito Sans\",sans-serif;margin:0}.ds-project-title span{white-space:nowrap}.ds-open{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:10px 22px;border-radius:999px;font:700 16px/1.3 \"Nunito Sans\",sans-serif;text-decoration:none;transition:background-color 160ms ease,color 160ms ease;font-family:\"Tilt Warp\",\"Nunito Sans\",sans-serif;font-weight:400;font-size:clamp(1rem,1.8vw,1.65rem);min-height:48px;padding:9px 24px;color:var(--text,#f7f7ed);background:var(--bg,#062b19);margin-left:auto;flex-shrink:0}.ds-open:hover{background:var(--surface-raised,#194e37)}.ds-open:focus-visible{outline:3px solid var(--bg,#062b19);outline-offset:5px}@media(max-width:1100px){.ds-caption{flex-wrap:wrap;gap:12px 24px}}@media(max-width:760px){.ds-caption{padding:18px;gap:12px;align-items:flex-start}.ds-project-title{flex-basis:100%;font-size:clamp(1.5rem,5.7vw,2rem)}.ds-open{margin:4px 0 0;font-size:1rem;padding:9px 18px;min-height:44px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Personal screening program",
+    "overview": "The studio feels personal, artistic and readable. Rounded display lettering and a forest-green ground frame the creator's actual work; fresh green and sage make navigation and actions easy to find. Project imagery supplies the expressive detail rather than decorative interface effects.\n\nThis shared language carries into project details, accounts, the store and administrative surfaces. PRODUCT.md owns audience and product truth; the home surface brief owns the opening project, top-index composition and sequence. This file records reusable visual decisions from the implemented artifact, not a requirement to repeat the homepage on every route.",
+    "keyCharacteristics": [
+      "Forest ground with offwhite reading text.",
+      "Rounded, expressive display type paired with clear body type.",
+      "Authentic project imagery in gently curved frames.",
+      "Flat surfaces with tonal separation and quiet pill controls."
+    ],
+    "rules": [
+      {
+        "name": "The Green Ground Rule",
+        "body": "Keep the forest canvas and tonal green surfaces across routes; let project artwork introduce its own colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Use Tilt Warp for the studio, navigation and headings; use Nunito Sans for reading text, metadata and ordinary form controls. Keep display weight at the supplied regular face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat at Rest Rule",
+        "body": "Keep ordinary content and controls flat; reserve the implemented menu shadow for floating action surfaces.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep forest, sage and fresh green in their established ground, panel and action roles.",
+      "**Do** retain real project imagery and adapt cropping to the frame while keeping its subject identifiable.",
+      "**Do** pair rounded display lettering with readable body copy and visible keyboard focus.",
+      "**Do** preserve the same visual language in portfolio, store and account routes.",
+      "**Do** stack and wrap controls at the implemented breakpoints and contain index scrolling within its rail."
+    ],
+    "donts": [
+      "**Don't** replace the supplied display face with a system display font or synthesize extra display weights.",
+      "**Don't** add decorative shadows to ordinary content surfaces.",
+      "**Don't** treat homepage ordering or its opening project as a global component requirement.",
+      "**Don't** convert original-image adaptations or unresolved numerical gates into claims of measured fidelity."
+    ]
+  }
+}

@@ -18,6 +18,8 @@ export function StorePage() {
   const [loadingProducts, setLoadingProducts] = useState(true);
   const [status, setStatus] = useState<string | null>(null);
   const [checkingOut, setCheckingOut] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useSeo({
     title: 'Storefront and Software Releases',
@@ -28,11 +30,15 @@ export function StorePage() {
   });
 
   useEffect(() => {
+    let active = true;
+    setLoadingProducts(true);
+    setLoadError(false);
     apiClient.get<Product[]>('/api/produto')
-      .then(setProducts)
-      .catch(() => {})
-      .finally(() => setLoadingProducts(false));
-  }, []);
+      .then(data => { if (active) setProducts(data); })
+      .catch(() => { if (active) setLoadError(true); })
+      .finally(() => { if (active) setLoadingProducts(false); });
+    return () => { active = false; };
+  }, [loadAttempt]);
 
   const handleCheckout = async (productId: string) => {
     if (authState !== 'authenticated') {
@@ -69,12 +75,16 @@ export function StorePage() {
   return (
     <div className="page-stack store-page">
       <section className="section-heading">
-        <p className="eyebrow">Storefront</p>
         <h1>Tiny Store</h1>
         <p>Any support is deeply appreciated!</p>
       </section>
 
-      {loadingProducts ? (
+      {loadError ? (
+        <div className="load-error" role="alert">
+          <p>We couldn’t load the store. Please try again.</p>
+          <button className="ghost-button" type="button" onClick={() => setLoadAttempt(value => value + 1)}>Try again</button>
+        </div>
+      ) : loadingProducts ? (
         <div className="store-skeleton">
           {[0, 1, 2].map(i => (
             <article key={i} className="product-card">
@@ -98,7 +108,6 @@ export function StorePage() {
           {products.map(product => (
             <article key={product.id} className="product-card">
               <div>
-                <p className="eyebrow">{product.category}</p>
                 <h2>
                   {product.slug.trim() ? (
                     <Link style={{ textDecoration: 'underline' }} className="product-title-link" to={product.slug}>
@@ -108,6 +117,7 @@ export function StorePage() {
                     product.name
                   )}
                 </h2>
+                <p className="product-category">{product.category}</p>
                 <p>{product.description}</p>
               </div>
               <div className="product-meta">
@@ -126,7 +136,7 @@ export function StorePage() {
         </div>
       )}
 
-      {status ? <p className="status-banner">{status}</p> : null}
+      {status ? <p className="status-banner" role="status">{status}</p> : null}
     </div>
   );
 }

@@ -12,7 +12,7 @@ type SeoOptions = {
 };
 
 const SITE_NAME = 'Diguifi Studios';
-const DEFAULT_IMAGE = 'https://diguifi.com/og-cover.png';
+const DEFAULT_IMAGE = 'https://diguifi.com/imgs/oldkids1.png';
 
 function upsertMeta(selector: string, attributes: Record<string, string>) {
   let element = document.head.querySelector<HTMLMetaElement>(selector);

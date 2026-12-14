@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NotFoundPage } from '../../app/NotFoundPage';
 import { useSeo } from '../../shared/seo';
 import { findGameByPagePath } from './catalog';
 import { GameCover } from './GameCover';
 import { normalizeMediaPath } from './media';
+import { ChevronIcon, CloseIcon } from '../../shared/Icons';
+import { useDialogFocus } from '../../shared/useDialogFocus';
 
 function buildTrailerEmbedUrl(trailerUrl: string) {
   if (!trailerUrl) {
@@ -33,8 +35,15 @@ function buildTrailerEmbedUrl(trailerUrl: string) {
 export function GameDetailsPage() {
   const { pathname } = useLocation();
   const game = useMemo(() => findGameByPagePath(pathname), [pathname]);
+  return game ? <GameDetailsContent key={game.id} game={game} pathname={pathname} /> : <NotFoundPage />;
+}
+
+function GameDetailsContent({ game, pathname }: { game: NonNullable<ReturnType<typeof findGameByPagePath>>; pathname: string }) {
   const [currentPromoIndex, setCurrentPromoIndex] = useState(0);
   const [isZoomedImageOpen, setIsZoomedImageOpen] = useState(false);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const closeZoom = useCallback(() => setIsZoomedImageOpen(false), []);
+  useDialogFocus(isZoomedImageOpen, lightboxRef, closeZoom);
 
   useEffect(() => {
     setCurrentPromoIndex(0);
@@ -56,10 +65,6 @@ export function GameDetailsPage() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isZoomedImageOpen]);
-
-  if (!game) {
-    return <NotFoundPage />;
-  }
 
   const trailerEmbedUrl = buildTrailerEmbedUrl(game.pageDetails.trailer);
   const promoImages = game.pageDetails.promoImgs.map(normalizeMediaPath);
@@ -107,8 +112,8 @@ export function GameDetailsPage() {
           <Link className="eyebrow details-back-link" to="/">
             Back to catalog
           </Link>
-          <p className="eyebrow">{game.platformLabel}</p>
           <h1>{game.title}</h1>
+          <p className="details-meta">{game.platformLabel}</p>
           <p className="game-details-tagline">{game.tagline}</p>
           <div className="tag-row">
             {game.tags.map((tag) => (
@@ -152,7 +157,6 @@ export function GameDetailsPage() {
       <section className="game-details-content">
         <div className="game-details-carousel-card">
           <div className="section-heading game-details-section-heading">
-            <p className="eyebrow">Gallery</p>
             <h2>Promo images</h2>
           </div>
 
@@ -178,7 +182,7 @@ export function GameDetailsPage() {
                       onClick={goToPreviousPromo}
                       aria-label="Previous promo image"
                     >
-                      ‹
+                      <ChevronIcon direction="left" />
                     </button>
                     <button
                       type="button"
@@ -186,7 +190,7 @@ export function GameDetailsPage() {
                       onClick={goToNextPromo}
                       aria-label="Next promo image"
                     >
-                      ›
+                      <ChevronIcon direction="right" />
                     </button>
                   </>
                 ) : null}
@@ -217,7 +221,6 @@ export function GameDetailsPage() {
 
         <div className="game-details-description-card">
           <div className="section-heading game-details-section-heading">
-            <p className="eyebrow">About</p>
             <h2>Detailed description</h2>
           </div>
           <p>{game.pageDetails.detailedDescription}</p>
@@ -231,6 +234,7 @@ export function GameDetailsPage() {
           role="presentation"
         >
           <div
+            ref={lightboxRef}
             className="image-lightbox"
             role="dialog"
             aria-modal="true"
@@ -243,7 +247,7 @@ export function GameDetailsPage() {
               onClick={() => setIsZoomedImageOpen(false)}
               aria-label="Close zoomed image"
             >
-              ×
+              <CloseIcon />
             </button>
             <img
               src={currentPromoImage}

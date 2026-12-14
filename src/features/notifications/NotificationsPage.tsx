@@ -16,6 +16,9 @@ export function NotificationsPage() {
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [readError, setReadError] = useState(false);
   // IDs that were already read before the page opened — shown dimmed
   const alreadyReadIds = useRef<Set<string>>(new Set());
 
@@ -24,10 +27,15 @@ export function NotificationsPage() {
 
   useEffect(() => {
     if (!isAuthenticated) return;
+    let active = true;
+    setLoading(true);
+    setLoadError(false);
+    setReadError(false);
 
     apiClient
       .get<Notification[]>('/api/my/notifications')
       .then(data => {
+        if (!active) return;
         alreadyReadIds.current = new Set(data.filter(n => n.isRead).map(n => n.id));
         setNotifications(data);
 
@@ -36,15 +44,16 @@ export function NotificationsPage() {
 
         void apiClient
           .put('/api/my/notifications/read', { ids: unread.map(n => n.id) })
-          .then(() => reloadUser());
+          .then(() => reloadUser())
+          .catch(() => { if (active) setReadError(true); });
       })
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  // reloadUser is stable (useCallback), safe to include
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthenticated]);
+      .catch(() => { if (active) setLoadError(true); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [isAuthenticated, reloadUser, loadAttempt]);
 
-  if (isPending) return null;
+  if (isPending) return <p role="status">Loading your notifications…</p>;
+  if (!isAuthenticated) return <p className="status-banner">Sign in to view your notifications.</p>;
 
   return (
     <div className="page-stack">
@@ -52,7 +61,13 @@ export function NotificationsPage() {
         <h1>Notifications</h1>
       </div>
 
-      {loading ? (
+      {readError && <p className="status-banner" role="status">Your notifications loaded, but we couldn’t mark them as read.</p>}
+      {loadError ? (
+        <div className="load-error" role="alert">
+          <p>We couldn’t load your notifications. Please try again.</p>
+          <button className="ghost-button" type="button" onClick={() => setLoadAttempt(value => value + 1)}>Try again</button>
+        </div>
+      ) : loading ? (
         <p>Loading...</p>
       ) : notifications.length === 0 ? (
         <p style={{ color: 'var(--muted)' }}>No notifications yet.</p>

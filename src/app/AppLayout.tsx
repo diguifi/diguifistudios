@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../features/auth/auth-context';
+import { StudioIcon } from '../shared/Icons';
 
 const links = [
   { to: '/', label: 'Portfolio' },
@@ -19,7 +20,32 @@ function UserMenu({ name, isAdmin, logout }: { name: string; isAdmin: boolean; l
       }
     }
     document.addEventListener('mousedown', onMouseDown);
-    return () => document.removeEventListener('mousedown', onMouseDown);
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        ref.current?.querySelector('button')?.focus();
+      }
+      if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        const items = Array.from(ref.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
+        if (!items.length) return;
+        event.preventDefault();
+        const current = items.indexOf(document.activeElement as HTMLElement);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+          : (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items[next]?.focus();
+      }
+    }
+    function onFocusOut(event: FocusEvent) {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('focusin', onFocusOut);
+    ref.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+    return () => {
+      document.removeEventListener('mousedown', onMouseDown);
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('focusin', onFocusOut);
+    };
   }, [open]);
 
   return (
@@ -128,11 +154,12 @@ export function AppLayout() {
 
   return (
     <div className="site-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <div className="site-header-inner">
           <NavLink to="/" className="brand-mark">
-            <span>Diguifi</span>
-            <span>Studios</span>
+            <StudioIcon />
+            <span>Diguifi Studios</span>
           </NavLink>
 
           <nav className="main-nav" aria-label="Primary">
@@ -160,7 +187,7 @@ export function AppLayout() {
             ) : authState === 'refreshing' || authState === 'authenticating' ? (
               <span className="user-chip">Restoring session...</span>
             ) : (
-              <Link className="primary-button" to={loginPath}>
+              <Link className="ghost-button sign-in-link" to={loginPath}>
                 Sign in
               </Link>
             )}
@@ -168,11 +195,12 @@ export function AppLayout() {
         </div>
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
 
       <footer className="site-footer">
+        <Link to="/" className="footer-brand">Diguifi Studios</Link>
         <Link to="/privacy" className="footer-link">Privacy Policy</Link>
         <span className="footer-sep">·</span>
         <span>Discord: @diguifi</span>

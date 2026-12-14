@@ -5,10 +5,14 @@
     "tagline": "Always look outside.",
     "description": "A small atmospheric browser experience that sets the tone for Diguifi's catalog with a compact but expressive presentation.",
     "releaseYear": 2024,
-    "tags": ["browser", "narrative", "atmospheric"],
+    "tags": [
+      "browser",
+      "narrative",
+      "atmospheric"
+    ],
     "status": "released",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzE4NDgxOTczLnBuZw==/original/JgZymf.png",
+    "img": "imgs/catalog/were-just-old-kids.png",
     "itchUrl": "https://diguifi.itch.io/were-just-old-kids",
     "highlight": true,
     "pageDetails": {
@@ -20,7 +24,13 @@
       "detailedDescription": "We're just old kids is a short atmospheric experience built around mood, reflection, and quiet observation. Instead of chasing complexity, it focuses on a small but expressive presentation that invites the player to slow down and absorb its feeling. It works as both a standalone piece and a clear introduction to the tone behind Diguifi's catalog.",
       "trailer": "https://www.youtube.com/watch?v=eaa7pm8qA5c",
       "path": "/games/were-just-old-kids",
-      "keywords": ["atmospheric", "narrative", "browser", "short", "reflective"]
+      "keywords": [
+        "atmospheric",
+        "narrative",
+        "browser",
+        "short",
+        "reflective"
+      ]
     }
   },
   {
@@ -29,10 +39,14 @@
     "tagline": "<600kb online RPG!",
     "description": "A tiny-scale online RPG concept focused on compact scope, immediate access, and playful worldbuilding.",
     "releaseYear": 2020,
-    "tags": ["rpg", "browser", "multiplayer"],
+    "tags": [
+      "rpg",
+      "browser",
+      "multiplayer"
+    ],
     "status": "released",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzY2NzU3NjMucG5n/original/XjFIOX.png",
+    "img": "imgs/catalog/tiny-land.png",
     "itchUrl": "https://diguifi.itch.io/tiny-land",
     "pageDetails": {
       "promoImgs": [
@@ -44,7 +58,13 @@
       "detailedDescription": "Tiny Land explores the idea of a very small online RPG that still feels social, playful, and alive. Its appeal comes from compact scope, instant access in the browser, and a world built to be lightweight without losing personality. It represents a practical experiment in how much RPG identity can fit into a minimal package.",
       "trailer": "https://www.youtube.com/watch?v=TGXUVKWpv2w",
       "path": "/games/tiny-land",
-      "keywords": ["rpg", "browser", "multiplayer", "compact", "playful"]
+      "keywords": [
+        "rpg",
+        "browser",
+        "multiplayer",
+        "compact",
+        "playful"
+      ]
     }
   },
   {
@@ -53,10 +73,15 @@
     "tagline": "What are you running from?",
     "description": "A platformer with a tense pitch and a stronger sense of pursuit than its small footprint suggests.",
     "releaseYear": 2021,
-    "tags": ["platformer", "mystery", "browser", "android"],
+    "tags": [
+      "platformer",
+      "mystery",
+      "browser",
+      "android"
+    ],
     "status": "released",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzc1ODQyNTQucG5n/original/XWDc%2Bq.png",
+    "img": "imgs/catalog/nur.png",
     "itchUrl": "https://diguifi.itch.io/nur",
     "pageDetails": {
       "promoImgs": [
@@ -73,10 +98,14 @@
     "tagline": "Small thriller about you.",
     "description": "A concise thriller-puzzle premise that fits naturally into a portfolio focused on mood and experimentation.",
     "releaseYear": 2022,
-    "tags": ["puzzle", "walking-sim", "browser"],
+    "tags": [
+      "puzzle",
+      "walking-sim",
+      "browser"
+    ],
     "status": "released",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzEwMDg3NTgxLnBuZw==/original/13oM%2F3.png",
+    "img": "imgs/catalog/i-dont-know-where-i-am.png",
     "itchUrl": "https://diguifi.itch.io/where-i-am",
     "pageDetails": {
       "promoImgs": [
@@ -93,10 +122,14 @@
     "tagline": "A fun side-scrolling adventure game.",
     "description": "A side-scrolling adventure entry positioned as one of the more classically readable releases in the catalog.",
     "releaseYear": 2019,
-    "tags": ["adventure", "side-scroller", "browser"],
+    "tags": [
+      "adventure",
+      "side-scroller",
+      "browser"
+    ],
     "status": "released",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzE4OTQ5NDQucG5n/original/pw36S%2F.png",
+    "img": "imgs/catalog/dudes-quest.png",
     "itchUrl": "https://diguifi.itch.io/dudes-quest",
     "pageDetails": {
       "promoImgs": [
@@ -114,17 +147,27 @@
     "tagline": "A minimalistic engine for creating your own tiny RPGs.",
     "description": "A browser-based tool for creating and sharing small-scale RPG experiences.",
     "releaseYear": 2025,
-    "tags": ["tool", "browser", "rpg"],
+    "tags": [
+      "tool",
+      "browser",
+      "rpg"
+    ],
     "status": "tool",
     "platformLabel": "Run in browser",
-    "img": "https://img.itch.zone/aW1nLzI2ODM4NTgxLnBuZw==/315x250%23c/7SUItJ.png",
+    "img": "imgs/catalog/tiny-rpg-studio.png",
     "itchUrl": "https://andredarcie.itch.io/tiny-rpg-studio",
     "pageDetails": {
       "promoImgs": [],
       "detailedDescription": "Tiny RPG Studio is a browser-based creation tool designed for making small, focused RPG projects without heavy setup. Its value comes from reducing friction, encouraging experimentation, and making it easier to create and share compact interactive worlds. Within the catalog, it stands out as a product for creators rather than players while still reflecting the same interest in small-scale design.",
       "trailer": "",
       "path": "/tools/tiny-rpg-studio",
-      "keywords": ["tool", "browser", "rpg", "creation", "accessible"]
+      "keywords": [
+        "tool",
+        "browser",
+        "rpg",
+        "creation",
+        "accessible"
+      ]
     }
   },
   {
@@ -133,10 +176,14 @@
     "tagline": "Play tic-tac-toe online like never before.",
     "description": "A familiar concept reframed as a more dynamic multiplayer puzzle, useful for showing catalog variety.",
     "releaseYear": 2023,
-    "tags": ["puzzle", "multiplayer", "browser"],
+    "tags": [
+      "puzzle",
+      "multiplayer",
+      "browser"
+    ],
     "status": "released",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzE0MTg1NTQ5LnBuZw==/original/Nw9p8s.png",
+    "img": "imgs/catalog/tic-tac-toe-evolved.png",
     "itchUrl": "https://diguifi.itch.io/tic-tac-toe-evolved",
     "pageDetails": {
       "promoImgs": [],
@@ -150,17 +197,27 @@
     "tagline": "A great alternative to discover awesome games.",
     "description": "A browser tool/product adjacent to the game catalog, showing how the studio can host software products beyond pure games.",
     "releaseYear": 2024,
-    "tags": ["tool", "browser", "discovery"],
+    "tags": [
+      "tool",
+      "browser",
+      "discovery"
+    ],
     "status": "tool",
     "platformLabel": "Run in browser",
-    "img": "https://img.itch.zone/aW1nLzEzMDUzMzg5LnBuZw==/original/2MSesY.png",
+    "img": "imgs/catalog/open-video-game-data.png",
     "itchUrl": "https://diguifi.itch.io/openvideogamedata",
     "pageDetails": {
       "promoImgs": [],
       "detailedDescription": "Open Video Game Data is a discovery-oriented browser product that expands the catalog beyond playable games. It is positioned as a practical tool for exploring and finding interesting titles, while also showing the studio's ability to build adjacent software experiences. That broader product angle adds range to the portfolio without breaking its overall identity.",
       "trailer": "",
       "path": "/tools/open-video-game-data",
-      "keywords": ["tool", "browser", "discovery", "adjacent", "practical"]
+      "keywords": [
+        "tool",
+        "browser",
+        "discovery",
+        "adjacent",
+        "practical"
+      ]
     }
   },
   {
@@ -169,10 +226,14 @@
     "tagline": "Visual novel jam release.",
     "description": "A game jam visual novel that broadens genre range inside the portfolio.",
     "releaseYear": 2026,
-    "tags": ["visual novel", "jam", "browser"],
+    "tags": [
+      "visual novel",
+      "jam",
+      "browser"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzI1NDIwMjc2LnBuZw==/original/z6%2F%2BzW.png",
+    "img": "imgs/catalog/tiden.png",
     "itchUrl": "https://diguifi.itch.io/tiden",
     "pageDetails": {
       "promoImgs": [],
@@ -186,10 +247,14 @@
     "tagline": "Visual novel jam release.",
     "description": "A small tale about a personal experience.",
     "releaseYear": 2026,
-    "tags": ["visual novel", "jam", "browser"],
+    "tags": [
+      "visual novel",
+      "jam",
+      "browser"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzI2OTAxMDI3LnBuZw==/315x250%23c/V4mRwc.png",
+    "img": "imgs/catalog/life-outside.png",
     "itchUrl": "https://diguifi.itch.io/the-life-outside",
     "pageDetails": {
       "promoImgs": [
@@ -206,10 +271,14 @@
     "tagline": "An unfinished joke for GMTK 2025.",
     "description": "A jam prototype that benefits from portfolio framing by making unfinished but interesting experiments visible.",
     "releaseYear": 2025,
-    "tags": ["puzzle", "jam", "prototype"],
+    "tags": [
+      "puzzle",
+      "jam",
+      "prototype"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzIyODM0NTM3LnBuZw==/original/zKJbgr.png",
+    "img": "imgs/catalog/escaping-work.png",
     "itchUrl": "https://diguifi.itch.io/escaping-work",
     "pageDetails": {
       "promoImgs": [],
@@ -223,10 +292,14 @@
     "tagline": "Entry for GMTK 2024.",
     "description": "A GMTK platformer that adds a stronger jam lineage to the studio timeline.",
     "releaseYear": 2024,
-    "tags": ["platformer", "jam", "browser"],
+    "tags": [
+      "platformer",
+      "jam",
+      "browser"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzE3NDUyMjA5LnBuZw==/original/gh5BN0.png",
+    "img": "imgs/catalog/escalamuta.png",
     "itchUrl": "https://diguifi.itch.io/escalamuta",
     "pageDetails": {
       "promoImgs": [],
@@ -240,10 +313,14 @@
     "tagline": "GMTK 2023.",
     "description": "A survival-flavored jam game that helps the portfolio show range without overcomplicating navigation.",
     "releaseYear": 2023,
-    "tags": ["survival", "jam", "browser"],
+    "tags": [
+      "survival",
+      "jam",
+      "browser"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzE3NDUxODMxLnBuZw==/original/%2FqnzjW.png",
+    "img": "imgs/catalog/moo.png",
     "itchUrl": "https://diguifi.itch.io/moo",
     "pageDetails": {
       "promoImgs": [],
@@ -257,10 +334,14 @@
     "tagline": "A little game for the GMTK 2022.",
     "description": "A compact puzzle-oriented jam project that fits well in a curated archive format.",
     "releaseYear": 2022,
-    "tags": ["puzzle", "jam", "browser"],
+    "tags": [
+      "puzzle",
+      "jam",
+      "browser"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzE3NDUxNzcyLnBuZw==/original/l%2BRQcX.png",
+    "img": "imgs/catalog/the-walking-cube.png",
     "itchUrl": "https://diguifi.itch.io/the-walking-cube",
     "pageDetails": {
       "promoImgs": [],
@@ -274,10 +355,14 @@
     "tagline": "A tiny scroller made overnight for GMTK 2021.",
     "description": "A fast-made platformer prototype that highlights the studio's jam rhythm and iteration speed.",
     "releaseYear": 2021,
-    "tags": ["platformer", "jam", "browser"],
+    "tags": [
+      "platformer",
+      "jam",
+      "browser"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzE3NDUyNDY1LnBuZw==/original/tQb2rc.png",
+    "img": "imgs/catalog/tow-escape.png",
     "itchUrl": "https://diguifi.itch.io/tow-escape",
     "pageDetails": {
       "promoImgs": [],
@@ -291,10 +376,14 @@
     "tagline": "He wants you to seek knowlege.",
     "description": "An adventure release with intentionally eccentric tone, preserved here as part of the studio's archive.",
     "releaseYear": 2021,
-    "tags": ["thriller", "browser", "oddity"],
+    "tags": [
+      "thriller",
+      "browser",
+      "oddity"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzcwNDMzMTcucG5n/original/0LQ8ag.png",
+    "img": "imgs/catalog/legemd-of-bilu.png",
     "itchUrl": "https://diguifi.itch.io/legemd-of-bilu",
     "pageDetails": {
       "promoImgs": [],
@@ -308,10 +397,14 @@
     "tagline": "A metroidvania game.",
     "description": "A work-in-progress metroidvania concept that can serve as future spotlight content when the storefront expands.",
     "releaseYear": 2021,
-    "tags": ["metroidvania", "2.5d", "platformer"],
+    "tags": [
+      "metroidvania",
+      "2.5d",
+      "platformer"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzg0MTY1MzEucG5n/original/5MMG7x.png",
+    "img": "imgs/catalog/secrets-of-the-cursed-mountain.png",
     "itchUrl": "https://diguifi.itch.io/secrets-of-the-cursed-mountain",
     "pageDetails": {
       "promoImgs": [],
@@ -325,10 +418,14 @@
     "tagline": "Submission to Lame Jam 38.",
     "description": "A jam submission that rounds out the portfolio's archive of experiments and one-off concepts.",
     "releaseYear": 2024,
-    "tags": ["jam", "browser", "experimental"],
+    "tags": [
+      "jam",
+      "browser",
+      "experimental"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzE3NDkxOTY3LnBuZw==/original/IPvuNO.png",
+    "img": "imgs/catalog/piracy-isnt-stealing.png",
     "itchUrl": "https://diguifi.itch.io/isnt-stealing",
     "pageDetails": {
       "promoImgs": [
@@ -337,7 +434,11 @@
       "detailedDescription": "Piracy Isn't Stealing is a jam experiment that helps complete the catalog's record of one-off ideas and theme-driven projects. Its value comes from being conceptually specific and clearly tied to the creative constraint of a jam submission. As part of the archive, it contributes to the sense that the studio is willing to test unusual directions quickly.",
       "trailer": "",
       "path": "/games/piracy-isnt-stealing",
-      "keywords": ["jam", "browser", "experimental"]
+      "keywords": [
+        "jam",
+        "browser",
+        "experimental"
+      ]
     }
   },
   {
@@ -346,10 +447,14 @@
     "tagline": "A small room escape puzzle game.",
     "description": "A compact escape-room puzzle with clear explanatory value inside a curated portfolio page.",
     "releaseYear": 2021,
-    "tags": ["puzzle", "escape room", "browser"],
+    "tags": [
+      "puzzle",
+      "escape room",
+      "browser"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzIxNTkxNTEucG5n/original/LTFqvR.png",
+    "img": "imgs/catalog/busted.png",
     "itchUrl": "https://diguifi.itch.io/busted",
     "pageDetails": {
       "promoImgs": [],
@@ -363,17 +468,27 @@
     "tagline": "Made in 5h for the 2024 Global Game Jam.",
     "description": "A rapid Global Game Jam entry that supports the narrative of speed, experimentation, and range.",
     "releaseYear": 2024,
-    "tags": ["jam", "ggj", "browser"],
+    "tags": [
+      "jam",
+      "ggj",
+      "browser"
+    ],
     "status": "jam",
     "platformLabel": "Play in browser",
-    "img": "https://img.itch.zone/aW1nLzE3NDU0NjY4LnBuZw==/original/PxJ%2Bn6.png",
+    "img": "imgs/catalog/make-me-laugh.png",
     "itchUrl": "https://diguifi.itch.io/make-me-laugh-ggj",
     "pageDetails": {
       "promoImgs": [],
       "detailedDescription": "Make me, Laugh is a very fast Global Game Jam entry created in only a few hours, and that production context is central to how the project should be read. It captures the studio's willingness to move quickly, explore a prompt, and commit to an idea under pressure. In the archive, it reinforces the pattern of speed, experimentation, and creative range.",
       "trailer": "",
       "path": "/games/make-me-laugh-ggj",
-      "keywords": ["jam", "ggj", "browser", "fast", "experimental"]
+      "keywords": [
+        "jam",
+        "ggj",
+        "browser",
+        "fast",
+        "experimental"
+      ]
     }
   },
   {
@@ -382,7 +497,12 @@
     "tagline": "A tool for CS2 gameplay for educational purposes.",
     "description": "A web-based tool for visualizing and analyzing CS2 gameplay, designed for educational use.",
     "releaseYear": 2026,
-    "tags": ["cs2", "webradar", "browser", "tool"],
+    "tags": [
+      "cs2",
+      "webradar",
+      "browser",
+      "tool"
+    ],
     "status": "tool",
     "platformLabel": "Windows, Browser",
     "img": "imgs/radarCover.jpeg",
@@ -396,7 +516,11 @@
       "detailedDescription": "Game Notion is a web-based tool designed to visualize and analyze gameplay from Counter-Strike 2. It shows all players from a given match, and real time data on the game, allowing for new strategies, and performance through an interactive web-based interface. By offering detailed breakdowns of matches, player movements, and tactical decisions, Game Notion serves as an educational resource for those looking to improve their understanding of CS2 or enhance their casual play. Please, read our Privacy policy for more info on educational software.",
       "trailer": "https://www.youtube.com/watch?v=nD-Qt5oTANM",
       "path": "/tools/game-notion",
-      "keywords": ["cs2", "webradar", "browser"]
+      "keywords": [
+        "cs2",
+        "webradar",
+        "browser"
+      ]
     }
   }
 ]
